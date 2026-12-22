@@ -35,15 +35,9 @@ The interface is a document editor. The invoice is the main object on screen; th
 
 ### Application shell
 
-```
-┌────┬──────────────┬───────────────────────────────────────────────┐
-│Rail│ Context nav  │ Topbar: breadcrumb · search · bookmark · notes│
-│    │ Invoices     │        · notifications · theme · New invoice  │
-│    │ Contacts     ├───────────────────────────────────────────────┤
-│    │ Automations  │ Page content                                  │
-│    │ Settings     │                                               │
-└────┴──────────────┴───────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="web/public/readme-shell.svg" alt="Application shell layout" width="880" />
+</p>
 
 | Area | Role |
 | --- | --- |
@@ -53,17 +47,9 @@ The interface is a document editor. The invoice is the main object on screen; th
 
 ### Invoice editor
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ ← Invoices  INV-2026-0001 [Draft]  Saved │ undo redo │ zoom │ Edit|Preview │ Save │ Export PDF │
-├────────────┬───────────────────────────────────────────┬─────────────┤
-│ Tools      │                                           │ Properties  │
-│ Elements   │              invoice page                 │ Content     │
-│ Layout     │           (fixed mm sheet)                │ Style       │
-│ Style      │                                           │             │
-│ Page       │                                           │             │
-└────────────┴───────────────────────────────────────────┴─────────────┘
-```
+<p align="center">
+  <img src="web/public/readme-editor-layout.svg" alt="Invoice editor layout" width="880" />
+</p>
 
 | Region | Role |
 | --- | --- |
@@ -114,11 +100,19 @@ flowchart LR
 
 1. Copy the environment file and set your MySQL credentials. The example database name is `invoice_generator`.
 
+   <p align="center">
+     <img src="web/public/readme-code-env.svg" alt="cp .env.example .env" width="880" />
+   </p>
+
    ```bash
    cp .env.example .env
    ```
 
 2. Install PHP dependencies, generate an app key, migrate, and seed the built-in templates:
+
+   <p align="center">
+     <img src="web/public/readme-code-api.svg" alt="composer install; php artisan key:generate; php artisan migrate; php artisan db:seed" width="880" />
+   </p>
 
    ```bash
    composer install
@@ -129,11 +123,19 @@ flowchart LR
 
 3. Install the PDF renderer dependencies at the repository root:
 
+   <p align="center">
+     <img src="web/public/readme-code-npm.svg" alt="npm install" width="880" />
+   </p>
+
    ```bash
    npm install
    ```
 
 4. Install the SPA dependencies:
+
+   <p align="center">
+     <img src="web/public/readme-code-web.svg" alt="cd web; npm install" width="880" />
+   </p>
 
    ```bash
    cd web
@@ -153,6 +155,14 @@ Use two terminals.
 | API, queue worker, and scheduler | `composer dev` | [http://127.0.0.1:8000](http://127.0.0.1:8000) |
 | SPA | `cd web` then `npm run dev` | [http://127.0.0.1:5174](http://127.0.0.1:5174) |
 
+<p align="center">
+  <img src="web/public/readme-code-run-api.svg" alt="composer dev" width="880" />
+</p>
+
+<p align="center">
+  <img src="web/public/readme-code-run-web.svg" alt="cd web; npm run dev" width="880" />
+</p>
+
 `composer dev` runs `php artisan dev`, which includes `schedule:work`. Vite proxies `/api` and `/fonts` to `http://127.0.0.1:8000`.
 
 Local mail uses `MAIL_MAILER=log`, so messages are written to the log. Recurring invoices and scheduled emails need the scheduler and a queue worker.
@@ -166,6 +176,18 @@ Local mail uses `MAIL_MAILER=log`, so messages are written to the log. Recurring
 | SPA lint | `cd web` then `npm run lint` |
 | SPA typecheck | `cd web` then `npm run typecheck` |
 | End to end | `cd web` then `npm run e2e` |
+
+<p align="center">
+  <img src="web/public/readme-code-test-api.svg" alt="php artisan test" width="880" />
+</p>
+
+<p align="center">
+  <img src="web/public/readme-code-test-web.svg" alt="cd web; npm run test; npm run lint; npm run typecheck" width="880" />
+</p>
+
+<p align="center">
+  <img src="web/public/readme-code-test-e2e.svg" alt="cd web; npm run e2e" width="880" />
+</p>
 
 API tests use SQLite in memory. Playwright starts its own API and Vite servers against the `invoice_generator_e2e` database and runs in Microsoft Edge. Create that database before the first e2e run. Development data on ports 8000 and 5174 is left alone.
 
