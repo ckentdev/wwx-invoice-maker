@@ -14,6 +14,58 @@ The Laravel JSON API lives at the repository root. The React SPA lives in [`web/
 - **Settings.** Configure invoice numbering, account defaults, email, automation, and appearance.
 - **Accounts.** Register and sign in. Invoices, contacts, templates, and settings stay private to each account.
 
+## Design
+
+The interface is a document editor. The invoice is the main object on screen; the chrome around it stays quiet. Full visual and interaction rules live in [design.md](design.md).
+
+### Principles
+
+- The invoice page is the focus. Surfaces are white and light grey, text is dark, and one accent colour marks primary actions.
+- Save state, undo and redo, preview, and export stay in the editor toolbar.
+- Fields, line items, and text blocks are edited where they sit. Dialogs are for destructive confirmations and for choices that replace content, such as applying a template.
+- Edit and preview modes render the same document model as the PDF. Editor-only chrome never reaches the exported page.
+
+### Application shell
+
+```
+┌────┬──────────────┬───────────────────────────────────────────────┐
+│Rail│ Context nav  │ Topbar: breadcrumb · search · bookmark · notes│
+│    │ Invoices     │        · notifications · theme · New invoice  │
+│    │ Contacts     ├───────────────────────────────────────────────┤
+│    │ Automations  │ Page content                                  │
+│    │ Settings     │                                               │
+└────┴──────────────┴───────────────────────────────────────────────┘
+```
+
+- **Rail and context nav** list Invoices, Contacts, Automations, and Settings, plus bookmarked pages.
+- **Topbar** holds breadcrumb, Ctrl/Cmd+K search, sticky notes, notifications, theme, and **New invoice**.
+- **Below 900px** a bottom tab bar replaces the rail, and the full menu opens in a drawer.
+
+### Invoice editor
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ ← Invoices  INV-2026-0001 [Draft]  Saved │ undo redo │ zoom │ Edit|Preview │ Save │ Export PDF │
+├────────────┬───────────────────────────────────────────┬─────────────┤
+│ Tools      │                                           │ Properties  │
+│ Elements   │              invoice page                 │ Content     │
+│ Layout     │           (fixed mm sheet)                │ Style       │
+│ Style      │                                           │             │
+│ Page       │                                           │             │
+└────────────┴───────────────────────────────────────────┴─────────────┘
+```
+
+- **Tools:** Elements, Layout, Style, and Page.
+- **Centre:** the invoice sheet at its true size in millimetres, scaled by zoom.
+- **Properties:** Content and Style for the selected element.
+- **Edit mode** shows selection, snapping, and guides. **Preview mode** shows what will export.
+
+### Visual system
+
+Tokens live in [`web/src/index.css`](web/src/index.css). The UI font is Instrument Sans; invoice numbers and codes use JetBrains Mono. Each account can set the accent colour and light or dark mode in Settings → Appearance. Dark mode applies to the interface only; the invoice page keeps its own document colours.
+
+Invoice pages use A4 or US Letter, portrait or landscape, with millimetre margins. Document fonts are self-hosted and used both on screen and in the PDF.
+
 ## Architecture
 
 ```mermaid
