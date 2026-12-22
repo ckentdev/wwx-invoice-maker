@@ -35,9 +35,15 @@ The interface is a document editor. The invoice is the main object on screen; th
 
 ### Application shell
 
-<p align="center">
-  <img src="web/public/readme-shell.svg" alt="Application shell layout" width="880" />
-</p>
+```
+┌────┬──────────────┬───────────────────────────────────────────────┐
+│Rail│ Context nav  │ Topbar: breadcrumb · search · bookmark · notes│
+│    │ Invoices     │        · notifications · theme · New invoice  │
+│    │ Contacts     ├───────────────────────────────────────────────┤
+│    │ Automations  │ Page content                                  │
+│    │ Settings     │                                               │
+└────┴──────────────┴───────────────────────────────────────────────┘
+```
 
 | Area | Role |
 | --- | --- |
@@ -47,9 +53,17 @@ The interface is a document editor. The invoice is the main object on screen; th
 
 ### Invoice editor
 
-<p align="center">
-  <img src="web/public/readme-editor-layout.svg" alt="Invoice editor layout" width="880" />
-</p>
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ ← Invoices  INV-2026-0001 [Draft]  Saved │ undo redo │ zoom │ Edit|Preview │ Save │ Export PDF │
+├────────────┬───────────────────────────────────────────┬─────────────┤
+│ Tools      │                                           │ Properties  │
+│ Elements   │              invoice page                 │ Content     │
+│ Layout     │           (fixed mm sheet)                │ Style       │
+│ Style      │                                           │             │
+│ Page       │                                           │             │
+└────────────┴───────────────────────────────────────────┴─────────────┘
+```
 
 | Region | Role |
 | --- | --- |
@@ -104,15 +118,23 @@ flowchart LR
      <img src="web/public/readme-code-env.svg" alt="cp .env.example .env" width="880" />
    </p>
 
+   <details>
+   <summary>Copy commands</summary>
+
    ```bash
    cp .env.example .env
    ```
+
+   </details>
 
 2. Install PHP dependencies, generate an app key, migrate, and seed the built-in templates:
 
    <p align="center">
      <img src="web/public/readme-code-api.svg" alt="composer install; php artisan key:generate; php artisan migrate; php artisan db:seed" width="880" />
    </p>
+
+   <details>
+   <summary>Copy commands</summary>
 
    ```bash
    composer install
@@ -121,15 +143,22 @@ flowchart LR
    php artisan db:seed
    ```
 
+   </details>
+
 3. Install the PDF renderer dependencies at the repository root:
 
    <p align="center">
      <img src="web/public/readme-code-npm.svg" alt="npm install" width="880" />
    </p>
 
+   <details>
+   <summary>Copy commands</summary>
+
    ```bash
    npm install
    ```
+
+   </details>
 
 4. Install the SPA dependencies:
 
@@ -137,10 +166,15 @@ flowchart LR
      <img src="web/public/readme-code-web.svg" alt="cd web; npm install" width="880" />
    </p>
 
+   <details>
+   <summary>Copy commands</summary>
+
    ```bash
    cd web
    npm install
    ```
+
+   </details>
 
 Invoice fonts are committed in [`public/fonts`](public/fonts). If those files are missing, run `php artisan app:download-fonts`.
 
