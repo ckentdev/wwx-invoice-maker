@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="Invoice Maker invoice editor">
+  <title>Invoice editor</title>
+  <defs>
+    <clipPath id="editor">
+      <rect width="880" height="500" rx="16"/>
+    </clipPath>
+    <filter id="sheet" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#10181b" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#editor)">
+    <rect width="880" height="500" fill="#f2f4f5"/>
+
+    <!-- Toolbar -->
+    <rect width="880" height="52" fill="#ffffff"/>
+    <line x1="0" y1="52" x2="880" y2="52" stroke="#dde3e5"/>
+    <text x="16" y="32" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Invoices</text>
+    <text x="86" y="32" fill="#10181b" font-family="Consolas, monospace" font-size="13">INV-2026-0001</text>
+    <rect x="196" y="16" width="52" height="20" rx="10" fill="#efe9fc"/>
+    <text x="222" y="30" text-anchor="middle" fill="#6d3fd1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Draft</text>
+    <text x="258" y="32" fill="#1f7a46" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Saved</text>
+    <text x="318" y="32" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Undo</text>
+    <text x="358" y="32" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Redo</text>
+    <rect x="404" y="14" width="58" height="24" rx="6" fill="#f2f4f5" stroke="#dde3e5"/>
+    <text x="433" y="30" text-anchor="middle" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">100%</text>
+    <rect x="470" y="14" width="48" height="24" rx="6" fill="#f2f4f5" stroke="#dde3e5"/>
+    <text x="494" y="30" text-anchor="middle" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">A4</text>
+    <rect x="528" y="14" width="112" height="24" rx="6" fill="#f2f4f5"/>
+    <rect x="530" y="16" width="52" height="20" rx="5" fill="#ffffff"/>
+    <text x="556" y="30" text-anchor="middle" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Edit</text>
+    <text x="610" y="30" text-anchor="middle" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Preview</text>
+    <rect x="700" y="12" width="64" height="28" rx="6" fill="#ffffff" stroke="#dde3e5"/>
+    <text x="732" y="31" text-anchor="middle" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Save</text>
+    <rect x="772" y="12" width="92" height="28" rx="6" fill="#6d3fd1"/>
+    <text x="818" y="31" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Export PDF</text>
+
+    <!-- Tools -->
+    <rect y="52" width="148" height="448" fill="#ffffff"/>
+    <line x1="148" y1="52" x2="148" y2="500" stroke="#dde3e5"/>
+    <text x="16" y="80" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">TOOLS</text>
+    <rect x="12" y="92" width="124" height="28" rx="6" fill="#efe9fc"/>
+    <text x="24" y="111" fill="#6d3fd1" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Elements</text>
+    <text x="24" y="142" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Layout</text>
+    <text x="24" y="168" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Style</text>
+    <text x="24" y="194" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Page</text>
+    <text x="16" y="236" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">BLOCKS</text>
+    <rect x="12" y="248" width="124" height="26" rx="6" fill="#f2f4f5"/>
+    <text x="24" y="266" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Logo</text>
+    <rect x="12" y="280" width="124" height="26" rx="6" fill="#f2f4f5"/>
+    <text x="24" y="298" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Line items</text>
+    <rect x="12" y="312" width="124" height="26" rx="6" fill="#f2f4f5"/>
+    <text x="24" y="330" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Totals</text>
+    <rect x="12" y="344" width="124" height="26" rx="6" fill="#f2f4f5"/>
+    <text x="24" y="362" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Notes</text>
+
+    <!-- Canvas -->
+    <rect x="148" y="52" width="548" height="448" fill="#f2f4f5"/>
+    <g filter="url(#sheet)">
+      <rect x="268" y="76" width="308" height="392" fill="#ffffff"/>
+    </g>
+    <rect x="268" y="76" width="308" height="392" fill="none" stroke="#6d3fd1" stroke-width="1.5" stroke-dasharray="4 3">
+      <animate attributeName="stroke-opacity" values="1;0.45;1" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="288" y="96" width="36" height="36" rx="6" fill="#6d3fd1"/>
+    <path d="M298 104h12l6 6v16h-18z" fill="#ffffff"/>
+    <text x="332" y="112" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Northwind</text>
+    <text x="332" y="128" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Invoice</text>
+    <text x="548" y="112" text-anchor="end" fill="#10181b" font-family="Consolas, monospace" font-size="11">INV-2026-0001</text>
+    <text x="548" y="128" text-anchor="end" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="10">22 Dec 2026</text>
+    <line x1="288" y1="148" x2="556" y2="148" stroke="#dde3e5"/>
+    <text x="288" y="170" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="10">BILL TO</text>
+    <text x="288" y="188" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Contoso Ltd</text>
+    <text x="288" y="204" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="10">billing@contoso.example</text>
+    <rect x="288" y="220" width="268" height="22" fill="#f2f4f5"/>
+    <text x="296" y="235" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="10">DESCRIPTION</text>
+    <text x="470" y="235" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="10">QTY</text>
+    <text x="548" y="235" text-anchor="end" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="10">AMOUNT</text>
+    <text x="296" y="262" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Design retainer</text>
+    <text x="478" y="262" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="11">1</text>
+    <text x="548" y="262" text-anchor="end" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="11">800.00</text>
+    <line x1="288" y1="274" x2="556" y2="274" stroke="#dde3e5"/>
+    <text x="296" y="296" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Implementation</text>
+    <text x="478" y="296" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="11">2</text>
+    <text x="548" y="296" text-anchor="end" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="11">440.00</text>
+    <line x1="288" y1="308" x2="556" y2="308" stroke="#dde3e5"/>
+    <text x="430" y="336" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Subtotal</text>
+    <text x="548" y="336" text-anchor="end" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="11">1,240.00</text>
+    <text x="430" y="356" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Tax</text>
+    <text x="548" y="356" text-anchor="end" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="11">0.00</text>
+    <text x="430" y="380" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Total</text>
+    <text x="548" y="380" text-anchor="end" fill="#6d3fd1" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">1,240.00</text>
+    <text x="422" y="456" text-anchor="middle" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Page 1 / 1</text>
+
+    <!-- Properties -->
+    <rect x="696" y="52" width="184" height="448" fill="#ffffff"/>
+    <line x1="696" y1="52" x2="696" y2="500" stroke="#dde3e5"/>
+    <text x="712" y="80" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">PROPERTIES</text>
+    <rect x="712" y="92" width="72" height="24" rx="6" fill="#efe9fc"/>
+    <text x="748" y="108" text-anchor="middle" fill="#6d3fd1" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Content</text>
+    <text x="812" y="108" text-anchor="middle" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Style</text>
+    <text x="712" y="144" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Selected</text>
+    <text x="712" y="162" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Line items</text>
+    <text x="712" y="194" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Columns</text>
+    <rect x="712" y="204" width="152" height="28" rx="6" fill="#f2f4f5" stroke="#dde3e5"/>
+    <text x="724" y="223" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Description, qty, total</text>
+    <text x="712" y="258" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Show tax</text>
+    <rect x="712" y="268" width="36" height="20" rx="10" fill="#6d3fd1"/>
+    <circle cx="736" cy="278" r="7" fill="#ffffff"/>
+    <text x="712" y="318" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Alignment</text>
+    <rect x="712" y="328" width="152" height="28" rx="6" fill="#f2f4f5" stroke="#dde3e5"/>
+    <text x="724" y="347" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Left</text>
+  </g>
+  <rect width="880" height="500" rx="16" fill="none" stroke="#dde3e5"/>
+</svg>

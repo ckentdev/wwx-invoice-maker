@@ -35,43 +35,32 @@ The interface is a document editor. The invoice is the main object on screen; th
 
 ### Application shell
 
-```
-┌────┬──────────────┬───────────────────────────────────────────────┐
-│Rail│ Context nav  │ Topbar: breadcrumb · search · bookmark · notes│
-│    │ Invoices     │        · notifications · theme · New invoice  │
-│    │ Contacts     ├───────────────────────────────────────────────┤
-│    │ Automations  │ Page content                                  │
-│    │ Settings     │                                               │
-└────┴──────────────┴───────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="web/public/readme-shell.svg" alt="Application shell with rail, context navigation, topbar, and invoice list" width="880" />
+</p>
 
 | Area | Role |
 | --- | --- |
-| Rail and context nav | Lists Invoices, Contacts, Automations, and Settings, plus bookmarked pages. |
-| Topbar | Holds breadcrumb, Ctrl/Cmd+K search, sticky notes, notifications, theme, and **New invoice**. |
+| Rail | Dark left strip for Invoice Maker, module shortcuts, and the account menu. |
+| Context nav | Pages for Invoices, Contacts, Automations, and Settings, plus bookmarks. |
+| Topbar | Breadcrumb, Ctrl/Cmd+K search, notifications, theme, and **New invoice**. |
+| Page | The current screen, such as the compact invoice table. |
 | Below 900px | A bottom tab bar replaces the rail, and the full menu opens in a drawer. |
 
 ### Invoice editor
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ ← Invoices  INV-2026-0001 [Draft]  Saved │ undo redo │ zoom │ Edit|Preview │ Save │ Export PDF │
-├────────────┬───────────────────────────────────────────┬─────────────┤
-│ Tools      │                                           │ Properties  │
-│ Elements   │              invoice page                 │ Content     │
-│ Layout     │           (fixed mm sheet)                │ Style       │
-│ Style      │                                           │             │
-│ Page       │                                           │             │
-└────────────┴───────────────────────────────────────────┴─────────────┘
-```
+<p align="center">
+  <img src="web/public/readme-editor.svg" alt="Invoice editor with tools, millimetre page, and properties panel" width="880" />
+</p>
 
 | Region | Role |
 | --- | --- |
-| Tools | Elements, Layout, Style, and Page. |
+| Toolbar | Invoice number, status, save state, undo and redo, zoom, page size, Edit or Preview, Save, and Export PDF. |
+| Tools | Elements, Layout, Style, and Page, plus the blocks you can add. |
 | Centre | The invoice sheet at its true size in millimetres, scaled by zoom. |
 | Properties | Content and Style for the selected element. |
-| Edit mode | Shows selection, snapping, and guides. |
-| Preview mode | Shows what will export. |
+| Edit mode | Selection outline, snapping, and guides on the page. |
+| Preview mode | The same document with editor chrome hidden, matching the PDF. |
 
 ### Visual system
 

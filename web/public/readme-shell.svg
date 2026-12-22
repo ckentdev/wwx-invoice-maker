@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="Invoice Maker application shell">
+  <title>Application shell</title>
+  <defs>
+    <clipPath id="shell">
+      <rect width="880" height="460" rx="16"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#shell)">
+    <rect width="880" height="460" fill="#f2f4f5"/>
+
+    <!-- Rail -->
+    <rect width="56" height="460" fill="#0c1517"/>
+    <rect x="12" y="16" width="32" height="32" rx="8" fill="#6d3fd1"/>
+    <path d="M20 22h10l5 5v13H20z" fill="#ffffff"/>
+    <rect x="23" y="30" width="10" height="2" rx="1" fill="#6d3fd1"/>
+    <rect x="23" y="34" width="10" height="2" rx="1" fill="#6d3fd1"/>
+    <rect x="12" y="68" width="32" height="32" rx="8" fill="#18262a"/>
+    <text x="28" y="88" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="9" font-weight="600">INV</text>
+    <text x="28" y="124" text-anchor="middle" fill="#9db0b4" font-family="Segoe UI, system-ui, sans-serif" font-size="8">CON</text>
+    <text x="28" y="156" text-anchor="middle" fill="#9db0b4" font-family="Segoe UI, system-ui, sans-serif" font-size="8">AUT</text>
+    <text x="28" y="188" text-anchor="middle" fill="#9db0b4" font-family="Segoe UI, system-ui, sans-serif" font-size="8">SET</text>
+    <circle cx="28" cy="428" r="12" fill="#18262a"/>
+    <text x="28" y="432" text-anchor="middle" fill="#9db0b4" font-family="Segoe UI, system-ui, sans-serif" font-size="9">A</text>
+
+    <!-- Context nav -->
+    <rect x="56" width="188" height="460" fill="#ffffff"/>
+    <line x1="244" y1="0" x2="244" y2="460" stroke="#dde3e5"/>
+    <text x="76" y="36" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Invoice Maker</text>
+    <text x="76" y="68" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">INVOICES</text>
+    <rect x="68" y="78" width="164" height="28" rx="6" fill="#efe9fc"/>
+    <text x="80" y="97" fill="#6d3fd1" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">All invoices</text>
+    <text x="80" y="126" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Create invoice</text>
+    <text x="80" y="152" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Drafts</text>
+    <text x="80" y="178" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Scheduled</text>
+    <text x="80" y="204" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Sent</text>
+    <text x="80" y="230" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Emails</text>
+    <text x="80" y="256" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Templates</text>
+    <text x="76" y="292" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">CONTACTS</text>
+    <text x="80" y="316" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">All contacts</text>
+    <text x="76" y="352" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">AUTOMATIONS</text>
+    <text x="80" y="376" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Recurring invoices</text>
+    <text x="76" y="412" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">SETTINGS</text>
+    <text x="80" y="436" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Numbering</text>
+
+    <!-- Topbar -->
+    <rect x="244" width="636" height="52" fill="#ffffff"/>
+    <line x1="244" y1="52" x2="880" y2="52" stroke="#dde3e5"/>
+    <text x="264" y="32" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Invoices</text>
+    <text x="328" y="32" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="13">/</text>
+    <text x="342" y="32" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">All invoices</text>
+    <rect x="500" y="12" width="168" height="28" rx="6" fill="#f2f4f5" stroke="#dde3e5"/>
+    <text x="514" y="31" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Search  Ctrl+K</text>
+    <rect x="680" y="12" width="28" height="28" rx="6" fill="#f2f4f5"/>
+    <text x="694" y="31" text-anchor="middle" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11">3</text>
+    <rect x="716" y="12" width="28" height="28" rx="6" fill="#f2f4f5"/>
+    <circle cx="730" cy="26" r="6" fill="none" stroke="#5c6b70" stroke-width="1.5"/>
+    <rect x="756" y="11" width="108" height="30" rx="6" fill="#6d3fd1">
+      <animate attributeName="opacity" values="1;0.82;1" dur="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="810" y="31" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">New invoice</text>
+
+    <!-- Page content: invoice table -->
+    <text x="264" y="84" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="700">All invoices</text>
+    <rect x="264" y="100" width="592" height="332" rx="8" fill="#ffffff" stroke="#dde3e5"/>
+    <rect x="264" y="100" width="592" height="40" rx="8" fill="#f2f4f5"/>
+    <rect x="264" y="128" width="592" height="12" fill="#f2f4f5"/>
+    <text x="280" y="125" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">NUMBER</text>
+    <text x="400" y="125" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">CLIENT</text>
+    <text x="530" y="125" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">DATE</text>
+    <text x="640" y="125" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">TOTAL</text>
+    <text x="760" y="125" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">STATUS</text>
+
+    <line x1="264" y1="140" x2="856" y2="140" stroke="#dde3e5"/>
+    <text x="280" y="168" fill="#10181b" font-family="Consolas, monospace" font-size="12">INV-2026-0003</text>
+    <text x="400" y="168" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Northwind</text>
+    <text x="530" y="168" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="12">22 Dec 2026</text>
+    <text x="640" y="168" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">1,240.00</text>
+    <rect x="760" y="154" width="72" height="20" rx="10" fill="#efe9fc"/>
+    <text x="796" y="168" text-anchor="middle" fill="#6d3fd1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Draft</text>
+
+    <line x1="264" y1="188" x2="856" y2="188" stroke="#dde3e5"/>
+    <text x="280" y="216" fill="#10181b" font-family="Consolas, monospace" font-size="12">INV-2026-0002</text>
+    <text x="400" y="216" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Contoso</text>
+    <text x="530" y="216" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="12">18 Dec 2026</text>
+    <text x="640" y="216" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">860.00</text>
+    <rect x="760" y="202" width="72" height="20" rx="10" fill="#e8f6ee"/>
+    <text x="796" y="216" text-anchor="middle" fill="#1f7a46" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Sent</text>
+
+    <line x1="264" y1="236" x2="856" y2="236" stroke="#dde3e5"/>
+    <text x="280" y="264" fill="#10181b" font-family="Consolas, monospace" font-size="12">INV-2026-0001</text>
+    <text x="400" y="264" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Fabrikam</text>
+    <text x="530" y="264" fill="#5c6b70" font-family="Segoe UI, system-ui, sans-serif" font-size="12">12 Dec 2026</text>
+    <text x="640" y="264" fill="#10181b" font-family="Segoe UI, system-ui, sans-serif" font-size="13">420.00</text>
+    <rect x="760" y="250" width="72" height="20" rx="10" fill="#e8f6ee"/>
+    <text x="796" y="264" text-anchor="middle" fill="#1f7a46" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Sent</text>
+  </g>
+  <rect width="880" height="460" rx="16" fill="none" stroke="#dde3e5"/>
+</svg>
