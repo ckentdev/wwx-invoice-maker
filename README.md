@@ -1,20 +1,24 @@
-# Invoice Maker
+<p align="center">
+  <img src="web/public/readme-banner.svg" alt="Invoice Maker — Design, duplicate and export invoices" width="880" />
+</p>
+
+# 🧾 Invoice Maker
 
 Invoice Maker is a per-account app for designing invoices, duplicating them, exporting PDFs, emailing clients, and running recurring and scheduled sending.
 
 The Laravel JSON API lives at the repository root. The React SPA lives in [`web/`](web/).
 
-## Features
+## ✨ Features
 
-- **Invoice editor.** Design invoices on a live page, preview the export, and download a PDF. The preview matches the exported document.
-- **Templates.** Start from seven built-in layouts (Minimal Professional, Modern Business, Corporate, Elegant, Compact, Creative, and Receipt) or save your own.
-- **Contacts.** Keep client details, import them from CSV, and reuse them when you bill someone.
-- **Email.** Send an invoice now or schedule it, attach the PDF, review delivery history, and retry or cancel a send. Each account can use its own SMTP server or the app mailer.
-- **Recurring invoices and automations.** Repeat invoices on a schedule, review generated invoices before they go out, manage scheduled emails, and inspect automation history.
-- **Settings.** Configure invoice numbering, account defaults, email, automation, and appearance.
-- **Accounts.** Register and sign in. Invoices, contacts, templates, and settings stay private to each account.
+- 📝 **Invoice editor.** Design invoices on a live page, preview the export, and download a PDF. The preview matches the exported document.
+- 🎨 **Templates.** Start from seven built-in layouts (Minimal Professional, Modern Business, Corporate, Elegant, Compact, Creative, and Receipt) or save your own.
+- 👥 **Contacts.** Keep client details, import them from CSV, and reuse them when you bill someone.
+- ✉️ **Email.** Send an invoice now or schedule it, attach the PDF, review delivery history, and retry or cancel a send. Each account can use its own SMTP server or the app mailer.
+- 🔁 **Recurring invoices and automations.** Repeat invoices on a schedule, review generated invoices before they go out, manage scheduled emails, and inspect automation history.
+- ⚙️ **Settings.** Configure invoice numbering, account defaults, email, automation, and appearance.
+- 🔒 **Accounts.** Register and sign in. Invoices, contacts, templates, and settings stay private to each account.
 
-## Design
+## 🎨 Design
 
 The interface is a document editor. The invoice is the main object on screen; the chrome around it stays quiet. Full visual and interaction rules live in [design.md](design.md).
 
@@ -66,7 +70,7 @@ Tokens live in [`web/src/index.css`](web/src/index.css). The UI font is Instrume
 
 Invoice pages use A4 or US Letter, portrait or landscape, with millimetre margins. Document fonts are self-hosted and used both on screen and in the PDF.
 
-## Architecture
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
@@ -77,18 +81,18 @@ flowchart LR
   Scheduler[Scheduler] --> Queue
 ```
 
-- **API:** PHP 8.3, Laravel 13, Sanctum bearer tokens, MySQL
-- **SPA:** React 19, TypeScript, Vite 8, Tailwind 4, React Router 7
-- **PDF:** Blade HTML printed by Node, puppeteer-core, and Chrome, Chromium, or Edge
-- **Shared contracts:** [`shared/`](shared/) holds the layout spec, currencies, and built-in templates
+- 🐘 **API:** PHP 8.3, Laravel 13, Sanctum bearer tokens, MySQL
+- ⚛️ **SPA:** React 19, TypeScript, Vite 8, Tailwind 4, React Router 7
+- 🖨️ **PDF:** Blade HTML printed by Node, puppeteer-core, and Chrome, Chromium, or Edge
+- 📦 **Shared contracts:** [`shared/`](shared/) holds the layout spec, currencies, and built-in templates
 
-## Requirements
+## 📋 Requirements
 
 - PHP 8.3 or newer, Composer, Node 20 or newer, and MySQL
 - Chrome, Chromium, or Edge for PDF export
 - A queue worker and the scheduler for email and recurring invoices
 
-## Local setup
+## 🚀 Local setup
 
 1. Copy the environment file and set your MySQL credentials. The example database name is `invoice_generator`.
 
@@ -122,7 +126,7 @@ Invoice fonts are committed in [`public/fonts`](public/fonts). If those files ar
 
 There is no default user. Create an account on the sign-in page after the app is running.
 
-## Running locally
+## ▶️ Running locally
 
 Use two terminals.
 
@@ -145,7 +149,7 @@ Open [http://127.0.0.1:5174](http://127.0.0.1:5174). Vite proxies `/api` and `/f
 
 Local mail uses `MAIL_MAILER=log`, so messages are written to the log. Recurring invoices and scheduled emails need the scheduler and a queue worker.
 
-## Tests
+## 🧪 Tests
 
 API tests (SQLite in memory):
 
@@ -171,7 +175,7 @@ npm run e2e
 
 Playwright starts its own API and Vite servers against the `invoice_generator_e2e` database and runs in Microsoft Edge. Create that database before the first e2e run. Development data on ports 8000 and 5174 is left alone.
 
-## Project layout
+## 📁 Project layout
 
 ```
 app/                      Laravel API, domain services, and PDF rendering
@@ -184,7 +188,7 @@ design.md                 UI and interaction design
 implementation-plan.md    Architecture, PDF, numbering, email, and deployment
 ```
 
-## Further reading
+## 📚 Further reading
 
 - [design.md](design.md) — visual system, editor layout, and interaction rules
 - [implementation-plan.md](implementation-plan.md) — stack, architecture decisions, and deployment
