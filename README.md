@@ -1,58 +1,138 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Invoice Maker
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Invoice Maker is a per-account app for designing invoices, duplicating them, exporting PDFs, emailing clients, and running recurring and scheduled sending.
 
-## About Laravel
+The Laravel JSON API lives at the repository root. The React SPA lives in [`web/`](web/).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Invoice editor.** Design invoices on a live page, preview the export, and download a PDF. The preview matches the exported document.
+- **Templates.** Start from seven built-in layouts (Minimal Professional, Modern Business, Corporate, Elegant, Compact, Creative, and Receipt) or save your own.
+- **Contacts.** Keep client details, import them from CSV, and reuse them when you bill someone.
+- **Email.** Send an invoice now or schedule it, attach the PDF, review delivery history, and retry or cancel a send. Each account can use its own SMTP server or the app mailer.
+- **Recurring invoices and automations.** Repeat invoices on a schedule, review generated invoices before they go out, manage scheduled emails, and inspect automation history.
+- **Settings.** Configure invoice numbering, account defaults, email, automation, and appearance.
+- **Accounts.** Register and sign in. Invoices, contacts, templates, and settings stay private to each account.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Architecture
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```mermaid
+flowchart LR
+  Browser[React SPA web] -->|REST /api/v1| Api[Laravel API]
+  Api --> Mysql[(MySQL)]
+  Api --> Queue[Queue worker]
+  Api --> Pdf[Headless Chrome PDF]
+  Scheduler[Scheduler] --> Queue
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- **API:** PHP 8.3, Laravel 13, Sanctum bearer tokens, MySQL
+- **SPA:** React 19, TypeScript, Vite 8, Tailwind 4, React Router 7
+- **PDF:** Blade HTML printed by Node, puppeteer-core, and Chrome, Chromium, or Edge
+- **Shared contracts:** [`shared/`](shared/) holds the layout spec, currencies, and built-in templates
 
-## Contributing
+## Requirements
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 8.3 or newer, Composer, Node 20 or newer, and MySQL
+- Chrome, Chromium, or Edge for PDF export
+- A queue worker and the scheduler for email and recurring invoices
 
-## Code of Conduct
+## Local setup
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Copy the environment file and set your MySQL credentials. The example database name is `invoice_generator`.
 
-## Security Vulnerabilities
+   ```bash
+   cp .env.example .env
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+2. Install PHP dependencies, generate an app key, migrate, and seed the built-in templates:
 
-## License
+   ```bash
+   composer install
+   php artisan key:generate
+   php artisan migrate
+   php artisan db:seed
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+3. Install the PDF renderer dependencies at the repository root:
+
+   ```bash
+   npm install
+   ```
+
+4. Install the SPA dependencies:
+
+   ```bash
+   cd web
+   npm install
+   ```
+
+Invoice fonts are committed in [`public/fonts`](public/fonts). If those files are missing, run `php artisan app:download-fonts`.
+
+There is no default user. Create an account on the sign-in page after the app is running.
+
+## Running locally
+
+Use two terminals.
+
+Start the API, queue worker, and scheduler:
+
+```bash
+composer dev
+```
+
+`composer dev` runs `php artisan dev`, which includes `schedule:work`.
+
+Start the SPA:
+
+```bash
+cd web
+npm run dev
+```
+
+Open [http://127.0.0.1:5174](http://127.0.0.1:5174). Vite proxies `/api` and `/fonts` to `http://127.0.0.1:8000`.
+
+Local mail uses `MAIL_MAILER=log`, so messages are written to the log. Recurring invoices and scheduled emails need the scheduler and a queue worker.
+
+## Tests
+
+API tests (SQLite in memory):
+
+```bash
+php artisan test
+```
+
+SPA unit tests, lint, and typecheck:
+
+```bash
+cd web
+npm run test
+npm run lint
+npm run typecheck
+```
+
+End-to-end tests:
+
+```bash
+cd web
+npm run e2e
+```
+
+Playwright starts its own API and Vite servers against the `invoice_generator_e2e` database and runs in Microsoft Edge. Create that database before the first e2e run. Development data on ports 8000 and 5174 is left alone.
+
+## Project layout
+
+```
+app/                      Laravel API, domain services, and PDF rendering
+routes/api.php            REST routes under /api/v1
+web/                      React SPA
+shared/                   Layout spec, currencies, and built-in templates
+resources/pdf/            Headless Chrome PDF renderer
+public/fonts/             Invoice fonts used by the editor and the PDF
+design.md                 UI and interaction design
+implementation-plan.md    Architecture, PDF, numbering, email, and deployment
+```
+
+## Further reading
+
+- [design.md](design.md) — visual system, editor layout, and interaction rules
+- [implementation-plan.md](implementation-plan.md) — stack, architecture decisions, and deployment
