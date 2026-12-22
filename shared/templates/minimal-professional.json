@@ -1,0 +1,295 @@
+{
+  "key": "minimal-professional",
+  "name": "Minimal Professional",
+  "description": "Quiet black and grey with generous white space.",
+  "order": 1,
+  "layout": {
+    "version": 1,
+    "page": {
+      "size": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "top": 18,
+        "right": 18,
+        "bottom": 14,
+        "left": 18
+      },
+      "pageNumbers": true
+    },
+    "theme": {
+      "fontFamily": "Inter",
+      "baseSize": 9.5,
+      "textColor": "#111827",
+      "accentColor": "#111827"
+    },
+    "header": {
+      "height": 76,
+      "elements": [
+        {
+          "id": "business_name",
+          "type": "business_name",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 8,
+          "visible": true,
+          "style": {
+            "fontSize": 14,
+            "fontWeight": 700
+          },
+          "props": {}
+        },
+        {
+          "id": "logo",
+          "type": "logo",
+          "x": 129,
+          "y": 0,
+          "w": 45,
+          "h": 16,
+          "visible": true,
+          "style": {},
+          "props": {
+            "align": "right"
+          }
+        },
+        {
+          "id": "invoice_title",
+          "type": "invoice_title",
+          "x": 0,
+          "y": 11,
+          "w": 80,
+          "h": 9,
+          "visible": true,
+          "style": {
+            "fontSize": 16,
+            "fontWeight": 600,
+            "uppercase": true,
+            "color": "#6B7280"
+          },
+          "props": {}
+        },
+        {
+          "id": "sender",
+          "type": "sender",
+          "x": 0,
+          "y": 22,
+          "w": 90,
+          "h": 23,
+          "visible": true,
+          "style": {
+            "color": "#4B5563"
+          },
+          "props": {
+            "label": "From",
+            "showLabel": false
+          }
+        },
+        {
+          "id": "invoice_number",
+          "type": "invoice_number",
+          "x": 104,
+          "y": 22,
+          "w": 70,
+          "h": 5,
+          "visible": true,
+          "style": {
+            "align": "right"
+          },
+          "props": {
+            "label": "Invoice no.",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "invoice_date",
+          "type": "invoice_date",
+          "x": 104,
+          "y": 27.5,
+          "w": 70,
+          "h": 5,
+          "visible": true,
+          "style": {
+            "align": "right"
+          },
+          "props": {
+            "label": "Date",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "due_date",
+          "type": "due_date",
+          "x": 104,
+          "y": 33,
+          "w": 70,
+          "h": 5,
+          "visible": true,
+          "style": {
+            "align": "right"
+          },
+          "props": {
+            "label": "Due",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "header_divider",
+          "type": "divider",
+          "x": 0,
+          "y": 47,
+          "w": 174,
+          "h": 2,
+          "visible": true,
+          "style": {
+            "color": "#E5E7EB"
+          },
+          "props": {
+            "thickness": 0.5
+          }
+        },
+        {
+          "id": "recipient",
+          "type": "recipient",
+          "x": 0,
+          "y": 51,
+          "w": 90,
+          "h": 24,
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Billed to",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "reference",
+          "type": "reference",
+          "x": 94,
+          "y": 51,
+          "w": 80,
+          "h": 24,
+          "visible": true,
+          "style": {
+            "align": "right"
+          },
+          "props": {}
+        }
+      ]
+    },
+    "body": {
+      "blocks": [
+        {
+          "id": "introduction",
+          "type": "introduction",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Introduction",
+            "showLabel": false
+          }
+        },
+        {
+          "id": "line_items",
+          "type": "line_items",
+          "visible": true,
+          "style": {},
+          "props": {
+            "headerBackground": null,
+            "headerColor": "#6B7280",
+            "striped": false
+          }
+        },
+        {
+          "id": "totals",
+          "type": "totals",
+          "visible": true,
+          "style": {},
+          "props": {
+            "showSubtotal": true,
+            "showDiscount": true,
+            "showTax": true,
+            "showCharges": true
+          }
+        },
+        {
+          "id": "notes",
+          "type": "notes",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Notes",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "payment_instructions",
+          "type": "payment_instructions",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Payment instructions",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "terms",
+          "type": "terms",
+          "visible": true,
+          "style": {
+            "fontSize": 8,
+            "color": "#6B7280"
+          },
+          "props": {
+            "label": "Terms and conditions",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "signature",
+          "type": "signature",
+          "visible": false,
+          "style": {},
+          "props": {
+            "label": "Authorized signature"
+          }
+        }
+      ]
+    },
+    "footer": {
+      "height": 10,
+      "elements": [
+        {
+          "id": "footer_text",
+          "type": "footer_text",
+          "x": 0,
+          "y": 2,
+          "w": 130,
+          "h": 6,
+          "visible": true,
+          "style": {
+            "fontSize": 8,
+            "color": "#9CA3AF"
+          },
+          "props": {}
+        },
+        {
+          "id": "page_number",
+          "type": "page_number",
+          "x": 130,
+          "y": 2,
+          "w": 44,
+          "h": 6,
+          "visible": true,
+          "style": {
+            "fontSize": 8,
+            "color": "#9CA3AF",
+            "align": "right"
+          },
+          "props": {
+            "format": "page_x_of_y"
+          }
+        }
+      ]
+    }
+  }
+}

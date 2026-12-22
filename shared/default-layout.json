@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "page": { "size": "A4", "orientation": "portrait", "margins": { "top": 15, "right": 15, "bottom": 12, "left": 15 }, "pageNumbers": true },
+  "theme": { "fontFamily": "Inter", "baseSize": 9.5, "textColor": "#111827", "accentColor": "#4F46E5" },
+  "header": {
+    "height": 77,
+    "elements": [
+      { "id": "logo", "type": "logo", "x": 0, "y": 0, "w": 45, "h": 18, "visible": true, "style": {}, "props": { "align": "left" } },
+      { "id": "invoice_title", "type": "invoice_title", "x": 110, "y": 0, "w": 70, "h": 11, "visible": true, "style": { "fontSize": 22, "fontWeight": 700, "align": "right", "color": "#4F46E5" }, "props": {} },
+      { "id": "invoice_number", "type": "invoice_number", "x": 110, "y": 13, "w": 70, "h": 5, "visible": true, "style": { "align": "right" }, "props": { "label": "Invoice no.", "showLabel": true } },
+      { "id": "invoice_date", "type": "invoice_date", "x": 110, "y": 18.5, "w": 70, "h": 5, "visible": true, "style": { "align": "right" }, "props": { "label": "Date", "showLabel": true } },
+      { "id": "due_date", "type": "due_date", "x": 110, "y": 24, "w": 70, "h": 5, "visible": true, "style": { "align": "right" }, "props": { "label": "Due", "showLabel": true } },
+      { "id": "business_name", "type": "business_name", "x": 0, "y": 21, "w": 90, "h": 6, "visible": true, "style": { "fontSize": 11, "fontWeight": 600 }, "props": {} },
+      { "id": "sender", "type": "sender", "x": 0, "y": 27.5, "w": 90, "h": 23, "visible": true, "style": { "color": "#4B5563" }, "props": { "label": "From", "showLabel": false } },
+      { "id": "recipient", "type": "recipient", "x": 0, "y": 54, "w": 90, "h": 22, "visible": true, "style": {}, "props": { "label": "Bill to", "showLabel": true } },
+      { "id": "reference", "type": "reference", "x": 110, "y": 54, "w": 70, "h": 22, "visible": true, "style": { "align": "right" }, "props": {} }
+    ]
+  },
+  "body": {
+    "blocks": [
+      { "id": "introduction", "type": "introduction", "visible": true, "style": {}, "props": { "label": "Introduction", "showLabel": false } },
+      { "id": "line_items", "type": "line_items", "visible": true, "style": {}, "props": { "headerBackground": "#F3F4F6", "headerColor": "#111827", "striped": false } },
+      { "id": "totals", "type": "totals", "visible": true, "style": {}, "props": { "showSubtotal": true, "showDiscount": true, "showTax": true, "showCharges": true } },
+      { "id": "notes", "type": "notes", "visible": true, "style": {}, "props": { "label": "Notes", "showLabel": true } },
+      { "id": "payment_instructions", "type": "payment_instructions", "visible": true, "style": {}, "props": { "label": "Payment instructions", "showLabel": true } },
+      { "id": "terms", "type": "terms", "visible": true, "style": { "fontSize": 8, "color": "#4B5563" }, "props": { "label": "Terms and conditions", "showLabel": true } },
+      { "id": "signature", "type": "signature", "visible": false, "style": {}, "props": { "label": "Authorized signature" } }
+    ]
+  },
+  "footer": {
+    "height": 10,
+    "elements": [
+      { "id": "footer_text", "type": "footer_text", "x": 0, "y": 2, "w": 140, "h": 6, "visible": true, "style": { "fontSize": 8, "color": "#6B7280" }, "props": {} },
+      { "id": "page_number", "type": "page_number", "x": 140, "y": 2, "w": 40, "h": 6, "visible": true, "style": { "fontSize": 8, "color": "#6B7280", "align": "right" }, "props": { "format": "page_x_of_y" } }
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "key": "receipt",
+  "name": "Receipt",
+  "description": "A plain receipt: order details on top, one priced item, then billing and totals.",
+  "order": 7,
+  "layout": {
+    "version": 1,
+    "page": {
+      "size": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "top": 20,
+        "right": 18,
+        "bottom": 14,
+        "left": 18
+      },
+      "pageNumbers": false
+    },
+    "theme": {
+      "fontFamily": "Inter",
+      "baseSize": 9.5,
+      "textColor": "#1F2937",
+      "accentColor": "#1F2937"
+    },
+    "header": {
+      "height": 62,
+      "elements": [
+        {
+          "id": "invoice_title",
+          "type": "invoice_title",
+          "x": 0,
+          "y": 0,
+          "w": 110,
+          "h": 13,
+          "visible": true,
+          "style": {
+            "fontSize": 26,
+            "fontWeight": 600,
+            "color": "#374151"
+          },
+          "props": {}
+        },
+        {
+          "id": "logo",
+          "type": "logo",
+          "x": 134,
+          "y": 0,
+          "w": 40,
+          "h": 16,
+          "visible": true,
+          "style": {},
+          "props": {
+            "align": "right"
+          }
+        },
+        {
+          "id": "invoice_date",
+          "type": "invoice_date",
+          "x": 0,
+          "y": 24,
+          "w": 100,
+          "h": 5,
+          "visible": true,
+          "style": {
+            "fontSize": 9
+          },
+          "props": {
+            "label": "",
+            "showLabel": false
+          }
+        },
+        {
+          "id": "invoice_number",
+          "type": "invoice_number",
+          "x": 0,
+          "y": 33,
+          "w": 120,
+          "h": 5,
+          "visible": true,
+          "style": {
+            "fontSize": 9,
+            "fontWeight": 600
+          },
+          "props": {
+            "label": "Order ID:",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "reference",
+          "type": "reference",
+          "x": 0,
+          "y": 38.5,
+          "w": 140,
+          "h": 17,
+          "visible": true,
+          "style": {
+            "fontSize": 9
+          },
+          "props": {
+            "labelReference": "Document",
+            "labelPurchaseOrder": "Account",
+            "labelPaymentTerms": "Terms"
+          }
+        }
+      ]
+    },
+    "body": {
+      "blocks": [
+        {
+          "id": "introduction",
+          "type": "introduction",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Introduction",
+            "showLabel": false
+          }
+        },
+        {
+          "id": "line_items",
+          "type": "line_items",
+          "visible": true,
+          "style": {
+            "padding": 2
+          },
+          "props": {
+            "headerBackground": null,
+            "headerColor": "#9CA3AF",
+            "striped": false,
+            "hiddenColumns": [
+              "code",
+              "quantity",
+              "unit",
+              "unit_price",
+              "discount",
+              "tax"
+            ],
+            "labelDescription": "Item",
+            "labelAmount": "Price"
+          }
+        },
+        {
+          "id": "divider",
+          "type": "divider",
+          "visible": true,
+          "style": {
+            "color": "#E5E7EB"
+          },
+          "props": {
+            "thickness": 0.5
+          }
+        },
+        {
+          "id": "billing_heading",
+          "type": "custom_text",
+          "visible": true,
+          "style": {
+            "fontSize": 14,
+            "fontWeight": 600,
+            "color": "#374151"
+          },
+          "props": {
+            "text": "Billing and Payment"
+          }
+        },
+        {
+          "id": "recipient",
+          "type": "recipient",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Bill to",
+            "showLabel": false
+          }
+        },
+        {
+          "id": "totals",
+          "type": "totals",
+          "visible": true,
+          "style": {},
+          "props": {
+            "showSubtotal": false,
+            "showDiscount": false,
+            "showCharges": false,
+            "showNet": true,
+            "showTax": true,
+            "showDue": false,
+            "labelNet": "Subtotal",
+            "labelTax": "VAT charged at",
+            "labelTotal": "Total"
+          }
+        },
+        {
+          "id": "notes",
+          "type": "notes",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Notes",
+            "showLabel": false
+          }
+        },
+        {
+          "id": "payment_instructions",
+          "type": "payment_instructions",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Payment instructions",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "terms",
+          "type": "terms",
+          "visible": true,
+          "style": {
+            "fontSize": 8,
+            "color": "#6B7280"
+          },
+          "props": {
+            "label": "Terms and conditions",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "signature",
+          "type": "signature",
+          "visible": false,
+          "style": {},
+          "props": {
+            "label": "Authorized signature"
+          }
+        }
+      ]
+    },
+    "footer": {
+      "height": 14,
+      "elements": [
+        {
+          "id": "footer_divider",
+          "type": "divider",
+          "x": 0,
+          "y": 0,
+          "w": 174,
+          "h": 2,
+          "visible": true,
+          "style": {
+            "color": "#E5E7EB"
+          },
+          "props": {
+            "thickness": 0.5
+          }
+        },
+        {
+          "id": "footer_text",
+          "type": "footer_text",
+          "x": 0,
+          "y": 3,
+          "w": 144,
+          "h": 10,
+          "visible": true,
+          "style": {
+            "fontSize": 9,
+            "color": "#4B5563"
+          },
+          "props": {}
+        },
+        {
+          "id": "page_number",
+          "type": "page_number",
+          "x": 144,
+          "y": 3,
+          "w": 30,
+          "h": 6,
+          "visible": true,
+          "style": {
+            "fontSize": 8,
+            "color": "#9CA3AF",
+            "align": "right"
+          },
+          "props": {
+            "format": "page_x_of_y"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "description": "The invoice layout contract (layout_config version 1). Read by api/app/Support/Layout/LayoutSpec.php (validation) and web/src/features/designer/spec.ts (editor and renderer). All lengths are millimetres; font sizes are points.",
+  "version": 1,
+  "pageSizes": {
+    "A4": { "label": "A4", "width": 210, "height": 297 },
+    "Letter": { "label": "US Letter", "width": 215.9, "height": 279.4 }
+  },
+  "fonts": ["Inter", "IBM Plex Sans", "Work Sans", "Source Serif 4", "Lora", "Merriweather", "Playfair Display", "Roboto Mono"],
+  "regions": {
+    "header": {
+      "label": "Header",
+      "placement": "free",
+      "minHeight": 20,
+      "maxHeight": 200,
+      "types": ["logo", "business_name", "invoice_title", "invoice_number", "invoice_date", "due_date", "sender", "recipient", "reference", "custom_text", "divider"]
+    },
+    "body": {
+      "label": "Body",
+      "placement": "flow",
+      "types": ["introduction", "line_items", "totals", "sender", "recipient", "notes", "payment_instructions", "terms", "signature", "custom_text", "divider"]
+    },
+    "footer": {
+      "label": "Footer",
+      "placement": "free",
+      "minHeight": 6,
+      "maxHeight": 40,
+      "types": ["footer_text", "page_number", "custom_text", "divider"]
+    }
+  },
+  "repeatable": ["custom_text", "divider"],
+  "mergedPriceQuantity": { "id": "unit_price", "field": "priceQuantity", "label": "labelPriceQuantity", "width": 36, "numeric": true, "replaces": "quantity" },
+  "tableColumns": [
+    { "id": "code", "field": "code", "label": "labelCode", "width": 18, "numeric": false },
+    { "id": "description", "field": "description", "label": "labelDescription", "width": null, "numeric": false },
+    { "id": "quantity", "field": "quantity", "label": "labelQuantity", "width": 14, "numeric": true },
+    { "id": "unit", "field": "unit", "label": "labelUnit", "width": 13, "numeric": false },
+    { "id": "unit_price", "field": "unitPrice", "label": "labelUnitPrice", "width": 25, "numeric": true },
+    { "id": "discount", "field": "discount", "label": "labelDiscount", "width": 17, "numeric": true },
+    { "id": "tax", "field": "taxRate", "label": "labelTax", "width": 13, "numeric": true },
+    { "id": "amount", "field": "amount", "label": "labelAmount", "width": 27, "numeric": true },
+    { "id": "total_excl", "field": "totalExcl", "label": "labelTotalExcl", "width": 30, "numeric": true, "enabledBy": "showTotalExcl" },
+    { "id": "total_incl", "field": "totalIncl", "label": "labelTotalIncl", "width": 30, "numeric": true, "enabledBy": "showTotalIncl" }
+  ],
+  "types": {
+    "logo": { "label": "Logo", "props": { "align": "align" } },
+    "business_name": { "label": "Business name", "props": {} },
+    "invoice_title": { "label": "Invoice title", "props": {} },
+    "invoice_number": { "label": "Invoice number", "props": { "label": "label", "showLabel": "boolean" } },
+    "invoice_date": { "label": "Invoice date", "props": { "label": "label", "showLabel": "boolean" } },
+    "due_date": { "label": "Due date", "props": { "label": "label", "showLabel": "boolean" } },
+    "sender": { "label": "Sender details", "props": { "label": "label", "showLabel": "boolean" } },
+    "recipient": { "label": "Recipient details", "props": { "label": "label", "showLabel": "boolean" } },
+    "reference": {
+      "label": "Reference details",
+      "props": { "labelReference": "label", "labelPurchaseOrder": "label", "labelPaymentTerms": "label" },
+      "defaults": { "labelReference": "Reference", "labelPurchaseOrder": "PO number", "labelPaymentTerms": "Terms" }
+    },
+    "custom_text": { "label": "Text", "props": { "text": "text" } },
+    "divider": { "label": "Divider", "props": { "thickness": "thickness" } },
+    "introduction": { "label": "Introduction", "props": { "label": "label", "showLabel": "boolean" } },
+    "line_items": {
+      "label": "Line items",
+      "props": {
+        "headerBackground": "color", "headerColor": "color", "striped": "boolean", "columnOrder": "columnOrder", "hiddenColumns": "columnList", "mergePriceQuantity": "boolean", "labelPriceQuantity": "label", "showTotalExcl": "boolean", "labelTotalExcl": "label", "showTotalIncl": "boolean", "labelTotalIncl": "label",
+        "labelCode": "label", "labelDescription": "label", "labelQuantity": "label", "labelUnit": "label",
+        "labelUnitPrice": "label", "labelDiscount": "label", "labelTax": "label", "labelAmount": "label"
+      },
+      "defaults": {
+        "labelCode": "Code", "labelDescription": "Description", "labelQuantity": "Qty", "labelUnit": "Unit",
+        "labelUnitPrice": "Unit price", "labelPriceQuantity": "Price x Qty", "labelTotalExcl": "Total excl. VAT", "labelTotalIncl": "Total incl. VAT", "labelDiscount": "Discount", "labelTax": "Tax", "labelAmount": "Amount"
+      }
+    },
+    "totals": {
+      "label": "Totals",
+      "props": {
+        "showSubtotal": "boolean", "showDiscount": "boolean", "showCharges": "boolean", "showNet": "boolean", "showTax": "boolean", "showDue": "boolean",
+        "labelSubtotal": "label", "labelDiscount": "label", "labelCharges": "label", "labelNet": "label",
+        "labelTax": "label", "labelTotal": "label", "labelDue": "label"
+      },
+      "defaults": {
+        "labelSubtotal": "Subtotal", "labelDiscount": "Discount", "labelCharges": "Extra charges", "labelNet": "Total excluding tax",
+        "labelTax": "Tax", "labelTotal": "Total", "labelDue": "Amount due"
+      }
+    },
+    "notes": { "label": "Notes", "props": { "label": "label", "showLabel": "boolean" } },
+    "payment_instructions": { "label": "Payment instructions", "props": { "label": "label", "showLabel": "boolean" } },
+    "terms": { "label": "Terms and conditions", "props": { "label": "label", "showLabel": "boolean" } },
+    "signature": { "label": "Signature", "props": { "label": "label" } },
+    "footer_text": { "label": "Footer text", "props": {} },
+    "page_number": { "label": "Page number", "props": { "format": "pageFormat" } }
+  },
+  "limits": {
+    "margin": [0, 40],
+    "baseSize": [7, 16],
+    "fontSize": [6, 48],
+    "padding": [0, 20],
+    "thickness": [0.25, 4],
+    "minElementSize": 2,
+    "maxFreeElements": 40,
+    "maxBlocks": 30,
+    "labelLength": 60,
+    "textLength": 2000
+  },
+  "fontWeights": [400, 500, 600, 700],
+  "aligns": ["left", "center", "right"],
+  "borders": ["none", "all", "top", "bottom"],
+  "pageFormats": ["page_x_of_y", "page_x"]
+}

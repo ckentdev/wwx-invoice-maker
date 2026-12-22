@@ -1,0 +1,34 @@
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# The editor on another host loads public/fonts with @font-face. Those files are
+# served here, not by Laravel, so the API CORS config never sees them.
+<IfModule mod_setenvif.c>
+    SetEnvIf Origin "^(https://invoice\.ckent\.dev|http://localhost:5174|http://127\.0\.0\.1:5174)$" FONT_CORS_ORIGIN=$0
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(woff2|css)$">
+        Header always set Access-Control-Allow-Origin "%{FONT_CORS_ORIGIN}e" env=FONT_CORS_ORIGIN
+        Header always merge Vary Origin
+    </FilesMatch>
+</IfModule>

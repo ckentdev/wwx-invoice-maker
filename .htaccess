@@ -1,0 +1,14 @@
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent direct access to sensitive Laravel files
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L]
+
+    # The site is mounted at /invoice and the front controller is public/index.php.
+    # A relative target runs that file while leaving the URL as /invoice/api/...,
+    # so Laravel looks for a route named "invoice/api/...". An absolute path
+    # makes Apache handle the request as /invoice/public/..., which matches.
+    RewriteCond %{REQUEST_URI} !^/invoice/public/
+    RewriteRule ^(.*)$ /invoice/public/$1 [L,QSA]
+</IfModule>

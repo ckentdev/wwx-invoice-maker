@@ -1,0 +1,20 @@
+{
+  "description": "Money and date formatting expected on screen (web/src/lib/format.ts) and in the PDF (api/app/Support/InvoiceFormatter.php). Both run every case.",
+  "money": [
+    { "currency": "USD", "places": 2, "formatting": { "locale": "en-US" }, "amount": "1234567.5", "expected": "$1,234,567.50" },
+    { "currency": "EUR", "places": 2, "formatting": { "locale": "de-DE" }, "amount": "1234.5", "expected": "1.234,50\u00a0€" },
+    { "currency": "INR", "places": 2, "formatting": { "locale": "en-IN" }, "amount": "12345678.5", "expected": "₹1,23,45,678.50" },
+    { "currency": "CAD", "places": 2, "formatting": { "locale": "en-US", "currency_display": "narrowSymbol" }, "amount": "1234.5", "expected": "$1,234.50" },
+    { "currency": "USD", "places": 2, "formatting": { "locale": "en-US", "currency_display": "code" }, "amount": "1234.5", "expected": "USD\u00a01,234.50" },
+    { "currency": "JPY", "places": 0, "formatting": { "locale": "ja-JP" }, "amount": "1234567", "expected": "￥1,234,567" },
+    { "currency": "PHP", "places": 2, "formatting": { "locale": "en-PH", "thousands_separator": "none", "decimal_separator": "," }, "amount": "1234.5", "expected": "₱1234,50" },
+    { "currency": "USD", "places": 2, "formatting": { "locale": "en-US" }, "amount": "999999999999.99", "expected": "$999,999,999,999.99" },
+    { "currency": "CHF", "places": 2, "formatting": { "locale": "de-CH", "thousands_separator": "'" }, "amount": "1234.5", "expected": "CHF\u00a01'234.50" }
+  ],
+  "dates": [
+    { "formatting": { "locale": "de-DE", "date_format": "medium" }, "date": "2026-03-09", "expected": "09.03.2026" },
+    { "formatting": { "locale": "en-US", "date_format": "long" }, "date": "2026-03-09", "expected": "March 9, 2026" },
+    { "formatting": { "locale": "en-US", "date_format": "us_numeric" }, "date": "2026-03-09", "expected": "03/09/2026" },
+    { "formatting": { "locale": "en-US", "date_format": "dot_numeric" }, "date": "2026-03-09", "expected": "09.03.2026" }
+  ]
+}

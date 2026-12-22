@@ -1,0 +1,290 @@
+{
+  "key": "modern-business",
+  "name": "Modern Business",
+  "description": "Bold blue title, filled table header and a tinted client box.",
+  "order": 2,
+  "layout": {
+    "version": 1,
+    "page": {
+      "size": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "top": 15,
+        "right": 15,
+        "bottom": 12,
+        "left": 15
+      },
+      "pageNumbers": true
+    },
+    "theme": {
+      "fontFamily": "Work Sans",
+      "baseSize": 9.5,
+      "textColor": "#0F172A",
+      "accentColor": "#2563EB"
+    },
+    "header": {
+      "height": 86,
+      "elements": [
+        {
+          "id": "invoice_title",
+          "type": "invoice_title",
+          "x": 0,
+          "y": 0,
+          "w": 110,
+          "h": 13,
+          "visible": true,
+          "style": {
+            "fontSize": 26,
+            "fontWeight": 700,
+            "color": "#2563EB"
+          },
+          "props": {}
+        },
+        {
+          "id": "logo",
+          "type": "logo",
+          "x": 135,
+          "y": 0,
+          "w": 45,
+          "h": 18,
+          "visible": true,
+          "style": {},
+          "props": {
+            "align": "right"
+          }
+        },
+        {
+          "id": "invoice_number",
+          "type": "invoice_number",
+          "x": 0,
+          "y": 15,
+          "w": 100,
+          "h": 5,
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "No.",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "invoice_date",
+          "type": "invoice_date",
+          "x": 0,
+          "y": 20.5,
+          "w": 100,
+          "h": 5,
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Date",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "due_date",
+          "type": "due_date",
+          "x": 0,
+          "y": 26,
+          "w": 100,
+          "h": 5,
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Due",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "header_divider",
+          "type": "divider",
+          "x": 0,
+          "y": 34,
+          "w": 180,
+          "h": 2,
+          "visible": true,
+          "style": {
+            "color": "#2563EB"
+          },
+          "props": {
+            "thickness": 1.5
+          }
+        },
+        {
+          "id": "business_name",
+          "type": "business_name",
+          "x": 0,
+          "y": 40,
+          "w": 85,
+          "h": 6,
+          "visible": true,
+          "style": {
+            "fontWeight": 600
+          },
+          "props": {}
+        },
+        {
+          "id": "sender",
+          "type": "sender",
+          "x": 0,
+          "y": 46,
+          "w": 85,
+          "h": 23,
+          "visible": true,
+          "style": {
+            "color": "#475569"
+          },
+          "props": {
+            "label": "From",
+            "showLabel": false
+          }
+        },
+        {
+          "id": "recipient",
+          "type": "recipient",
+          "x": 95,
+          "y": 40,
+          "w": 85,
+          "h": 30,
+          "visible": true,
+          "style": {
+            "background": "#EFF6FF",
+            "padding": 3
+          },
+          "props": {
+            "label": "Bill to",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "reference",
+          "type": "reference",
+          "x": 0,
+          "y": 72,
+          "w": 85,
+          "h": 14,
+          "visible": true,
+          "style": {
+            "color": "#475569"
+          },
+          "props": {}
+        }
+      ]
+    },
+    "body": {
+      "blocks": [
+        {
+          "id": "introduction",
+          "type": "introduction",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Introduction",
+            "showLabel": false
+          }
+        },
+        {
+          "id": "line_items",
+          "type": "line_items",
+          "visible": true,
+          "style": {},
+          "props": {
+            "headerBackground": "#2563EB",
+            "headerColor": "#FFFFFF",
+            "striped": true
+          }
+        },
+        {
+          "id": "totals",
+          "type": "totals",
+          "visible": true,
+          "style": {},
+          "props": {
+            "showSubtotal": true,
+            "showDiscount": true,
+            "showTax": true,
+            "showCharges": true
+          }
+        },
+        {
+          "id": "notes",
+          "type": "notes",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Notes",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "payment_instructions",
+          "type": "payment_instructions",
+          "visible": true,
+          "style": {},
+          "props": {
+            "label": "Payment instructions",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "terms",
+          "type": "terms",
+          "visible": true,
+          "style": {
+            "fontSize": 8,
+            "color": "#6B7280"
+          },
+          "props": {
+            "label": "Terms and conditions",
+            "showLabel": true
+          }
+        },
+        {
+          "id": "signature",
+          "type": "signature",
+          "visible": false,
+          "style": {},
+          "props": {
+            "label": "Authorized signature"
+          }
+        }
+      ]
+    },
+    "footer": {
+      "height": 10,
+      "elements": [
+        {
+          "id": "footer_text",
+          "type": "footer_text",
+          "x": 0,
+          "y": 2,
+          "w": 136,
+          "h": 6,
+          "visible": true,
+          "style": {
+            "fontSize": 8,
+            "color": "#64748B"
+          },
+          "props": {}
+        },
+        {
+          "id": "page_number",
+          "type": "page_number",
+          "x": 136,
+          "y": 2,
+          "w": 44,
+          "h": 6,
+          "visible": true,
+          "style": {
+            "fontSize": 8,
+            "color": "#64748B",
+            "align": "right"
+          },
+          "props": {
+            "format": "page_x_of_y"
+          }
+        }
+      ]
+    }
+  }
+}

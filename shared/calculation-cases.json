@@ -1,0 +1,717 @@
+{
+  "description": "Hand-computed invoice calculations. api/tests (InvoiceCalculatorTest) and web/src/lib/invoice-calc.test.ts both run every case, so the backend and the live preview cannot drift apart.",
+  "cases": [
+    {
+      "name": "empty invoice",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive"
+      },
+      "lines": [],
+      "charges": [],
+      "expected": {
+        "lines": [],
+        "totals": {
+          "subtotal": "0.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "0.00",
+          "discount_total": "0.00",
+          "tax_total": "0.00",
+          "extra_charges_total": "0.00",
+          "grand_total": "0.00"
+        }
+      }
+    },
+    {
+      "name": "line subtotal rounds half up after multiplying",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive"
+      },
+      "lines": [
+        {
+          "quantity": "2",
+          "unit_price": "10.00"
+        },
+        {
+          "quantity": "1.5",
+          "unit_price": "3.333"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "20.00",
+            "line_discount": "0.00",
+            "line_tax": "0.00",
+            "line_total": "20.00"
+          },
+          {
+            "line_subtotal": "5.00",
+            "line_discount": "0.00",
+            "line_tax": "0.00",
+            "line_total": "5.00"
+          }
+        ],
+        "totals": {
+          "subtotal": "25.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "0.00",
+          "discount_total": "0.00",
+          "tax_total": "0.00",
+          "extra_charges_total": "0.00",
+          "grand_total": "25.00"
+        }
+      }
+    },
+    {
+      "name": "exclusive tax is added on top",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive"
+      },
+      "lines": [
+        {
+          "quantity": "3",
+          "unit_price": "19.99",
+          "tax_rate": "12"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "59.97",
+            "line_discount": "0.00",
+            "line_tax": "7.20",
+            "line_total": "59.97"
+          }
+        ],
+        "totals": {
+          "subtotal": "59.97",
+          "line_discount_total": "0.00",
+          "invoice_discount": "0.00",
+          "discount_total": "0.00",
+          "tax_total": "7.20",
+          "extra_charges_total": "0.00",
+          "grand_total": "67.17"
+        }
+      }
+    },
+    {
+      "name": "inclusive tax is extracted from the price",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "inclusive"
+      },
+      "lines": [
+        {
+          "quantity": "3",
+          "unit_price": "19.99",
+          "tax_rate": "12"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "59.97",
+            "line_discount": "0.00",
+            "line_tax": "6.43",
+            "line_total": "59.97"
+          }
+        ],
+        "totals": {
+          "subtotal": "59.97",
+          "line_discount_total": "0.00",
+          "invoice_discount": "0.00",
+          "discount_total": "0.00",
+          "tax_total": "6.43",
+          "extra_charges_total": "0.00",
+          "grand_total": "59.97"
+        }
+      }
+    },
+    {
+      "name": "line discounts: percentage, and a fixed amount capped at the subtotal",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "100",
+          "discount_type": "percent",
+          "discount_value": "15",
+          "tax_rate": "10"
+        },
+        {
+          "quantity": "2",
+          "unit_price": "40",
+          "discount_type": "fixed",
+          "discount_value": "100",
+          "tax_rate": "10"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "100.00",
+            "line_discount": "15.00",
+            "line_tax": "8.50",
+            "line_total": "85.00"
+          },
+          {
+            "line_subtotal": "80.00",
+            "line_discount": "80.00",
+            "line_tax": "0.00",
+            "line_total": "0.00"
+          }
+        ],
+        "totals": {
+          "subtotal": "180.00",
+          "line_discount_total": "95.00",
+          "invoice_discount": "0.00",
+          "discount_total": "95.00",
+          "tax_total": "8.50",
+          "extra_charges_total": "0.00",
+          "grand_total": "93.50"
+        }
+      }
+    },
+    {
+      "name": "invoice discount before tax is spread by largest remainder and lowers tax",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive",
+        "invoice_discount_type": "fixed",
+        "invoice_discount_value": "10",
+        "discount_applies": "before_tax"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "10.00",
+          "tax_rate": "10"
+        },
+        {
+          "quantity": "1",
+          "unit_price": "20.00",
+          "tax_rate": "0"
+        },
+        {
+          "quantity": "1",
+          "unit_price": "3.33",
+          "tax_rate": "20"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "10.00",
+            "line_discount": "0.00",
+            "line_tax": "0.70",
+            "line_total": "10.00"
+          },
+          {
+            "line_subtotal": "20.00",
+            "line_discount": "0.00",
+            "line_tax": "0.00",
+            "line_total": "20.00"
+          },
+          {
+            "line_subtotal": "3.33",
+            "line_discount": "0.00",
+            "line_tax": "0.47",
+            "line_total": "3.33"
+          }
+        ],
+        "totals": {
+          "subtotal": "33.33",
+          "line_discount_total": "0.00",
+          "invoice_discount": "10.00",
+          "discount_total": "10.00",
+          "tax_total": "1.17",
+          "extra_charges_total": "0.00",
+          "grand_total": "24.50"
+        }
+      }
+    },
+    {
+      "name": "percentage invoice discount after tax comes off the taxed total",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive",
+        "invoice_discount_type": "percent",
+        "invoice_discount_value": "10",
+        "discount_applies": "after_tax"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "100",
+          "tax_rate": "12"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "100.00",
+            "line_discount": "0.00",
+            "line_tax": "12.00",
+            "line_total": "100.00"
+          }
+        ],
+        "totals": {
+          "subtotal": "100.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "11.20",
+          "discount_total": "11.20",
+          "tax_total": "12.00",
+          "extra_charges_total": "0.00",
+          "grand_total": "100.80"
+        }
+      }
+    },
+    {
+      "name": "fixed invoice discount larger than the invoice is capped",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive",
+        "invoice_discount_type": "fixed",
+        "invoice_discount_value": "500",
+        "discount_applies": "before_tax"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "40",
+          "tax_rate": "10"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "40.00",
+            "line_discount": "0.00",
+            "line_tax": "0.00",
+            "line_total": "40.00"
+          }
+        ],
+        "totals": {
+          "subtotal": "40.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "40.00",
+          "discount_total": "40.00",
+          "tax_total": "0.00",
+          "extra_charges_total": "0.00",
+          "grand_total": "0.00"
+        }
+      }
+    },
+    {
+      "name": "extra charges are added and taxed",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "50",
+          "tax_rate": "5"
+        }
+      ],
+      "charges": [
+        {
+          "label": "Shipping",
+          "amount": "10.00",
+          "tax_rate": "5"
+        },
+        {
+          "label": "Handling",
+          "amount": "2.5"
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "50.00",
+            "line_discount": "0.00",
+            "line_tax": "2.50",
+            "line_total": "50.00"
+          }
+        ],
+        "charges": [
+          {
+            "amount": "10.00",
+            "tax": "0.50"
+          },
+          {
+            "amount": "2.50",
+            "tax": "0.00"
+          }
+        ],
+        "totals": {
+          "subtotal": "50.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "0.00",
+          "discount_total": "0.00",
+          "tax_total": "3.00",
+          "extra_charges_total": "12.50",
+          "grand_total": "65.50"
+        }
+      }
+    },
+    {
+      "name": "zero-decimal currency rounds every step to whole units",
+      "options": {
+        "decimal_places": 0,
+        "tax_mode": "exclusive"
+      },
+      "lines": [
+        {
+          "quantity": "3",
+          "unit_price": "333.5",
+          "tax_rate": "10"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "1001",
+            "line_discount": "0",
+            "line_tax": "100",
+            "line_total": "1001"
+          }
+        ],
+        "totals": {
+          "subtotal": "1001",
+          "line_discount_total": "0",
+          "invoice_discount": "0",
+          "discount_total": "0",
+          "tax_total": "100",
+          "extra_charges_total": "0",
+          "grand_total": "1101"
+        }
+      }
+    },
+    {
+      "name": "inclusive tax with an invoice discount before tax and a taxed charge",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "inclusive",
+        "invoice_discount_type": "percent",
+        "invoice_discount_value": "10",
+        "discount_applies": "before_tax"
+      },
+      "lines": [
+        {
+          "quantity": "2",
+          "unit_price": "56.00",
+          "tax_rate": "12"
+        }
+      ],
+      "charges": [
+        {
+          "label": "Delivery",
+          "amount": "11.20",
+          "tax_rate": "12"
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "112.00",
+            "line_discount": "0.00",
+            "line_tax": "10.80",
+            "line_total": "112.00"
+          }
+        ],
+        "charges": [
+          {
+            "amount": "11.20",
+            "tax": "1.20"
+          }
+        ],
+        "totals": {
+          "subtotal": "112.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "11.20",
+          "discount_total": "11.20",
+          "tax_total": "12.00",
+          "extra_charges_total": "11.20",
+          "grand_total": "112.00"
+        }
+      }
+    },
+    {
+      "name": "three decimal places round half up",
+      "options": {
+        "decimal_places": 3,
+        "tax_mode": "exclusive"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "0.0005"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "0.001",
+            "line_discount": "0.000",
+            "line_tax": "0.000",
+            "line_total": "0.001"
+          }
+        ],
+        "totals": {
+          "subtotal": "0.001",
+          "line_discount_total": "0.000",
+          "invoice_discount": "0.000",
+          "discount_total": "0.000",
+          "tax_total": "0.000",
+          "extra_charges_total": "0.000",
+          "grand_total": "0.001"
+        }
+      }
+    },
+    {
+      "name": "many small lines never lose a cent to floating point",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "0.1"
+        },
+        {
+          "quantity": "1",
+          "unit_price": "0.2"
+        },
+        {
+          "quantity": "3",
+          "unit_price": "0.1"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "0.10",
+            "line_discount": "0.00",
+            "line_tax": "0.00",
+            "line_total": "0.10"
+          },
+          {
+            "line_subtotal": "0.20",
+            "line_discount": "0.00",
+            "line_tax": "0.00",
+            "line_total": "0.20"
+          },
+          {
+            "line_subtotal": "0.30",
+            "line_discount": "0.00",
+            "line_tax": "0.00",
+            "line_total": "0.30"
+          }
+        ],
+        "totals": {
+          "subtotal": "0.60",
+          "line_discount_total": "0.00",
+          "invoice_discount": "0.00",
+          "discount_total": "0.00",
+          "tax_total": "0.00",
+          "extra_charges_total": "0.00",
+          "grand_total": "0.60"
+        }
+      }
+    },
+    {
+      "name": "tax breakdown names the rate and the amount it applies to",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "20",
+          "tax_rate": "12"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "20.00",
+            "line_discount": "0.00",
+            "line_tax": "2.40",
+            "line_total": "20.00"
+          }
+        ],
+        "totals": {
+          "subtotal": "20.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "0.00",
+          "discount_total": "0.00",
+          "tax_total": "2.40",
+          "extra_charges_total": "0.00",
+          "grand_total": "22.40"
+        },
+        "tax_breakdown": [
+          {
+            "rate": "12",
+            "taxable": "20.00",
+            "tax": "2.40"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tax breakdown groups lines and charges by rate after the invoice discount",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "exclusive",
+        "invoice_discount_type": "percent",
+        "invoice_discount_value": "10",
+        "discount_applies": "before_tax"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "100",
+          "tax_rate": "12"
+        },
+        {
+          "quantity": "2",
+          "unit_price": "25",
+          "tax_rate": "5"
+        },
+        {
+          "quantity": "1",
+          "unit_price": "30",
+          "tax_rate": "12.000"
+        },
+        {
+          "quantity": "1",
+          "unit_price": "40"
+        }
+      ],
+      "charges": [
+        {
+          "label": "Shipping",
+          "amount": "10",
+          "tax_rate": "12"
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "100.00",
+            "line_discount": "0.00",
+            "line_tax": "10.80",
+            "line_total": "100.00"
+          },
+          {
+            "line_subtotal": "50.00",
+            "line_discount": "0.00",
+            "line_tax": "2.25",
+            "line_total": "50.00"
+          },
+          {
+            "line_subtotal": "30.00",
+            "line_discount": "0.00",
+            "line_tax": "3.24",
+            "line_total": "30.00"
+          },
+          {
+            "line_subtotal": "40.00",
+            "line_discount": "0.00",
+            "line_tax": "0.00",
+            "line_total": "40.00"
+          }
+        ],
+        "charges": [
+          {
+            "amount": "10.00",
+            "tax": "1.20"
+          }
+        ],
+        "totals": {
+          "subtotal": "220.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "22.00",
+          "discount_total": "22.00",
+          "tax_total": "17.49",
+          "extra_charges_total": "10.00",
+          "grand_total": "225.49"
+        },
+        "tax_breakdown": [
+          {
+            "rate": "5",
+            "taxable": "45.00",
+            "tax": "2.25"
+          },
+          {
+            "rate": "12",
+            "taxable": "127.00",
+            "tax": "15.24"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tax breakdown for inclusive prices shows the amount without tax",
+      "options": {
+        "decimal_places": 2,
+        "tax_mode": "inclusive"
+      },
+      "lines": [
+        {
+          "quantity": "1",
+          "unit_price": "112",
+          "tax_rate": "12"
+        }
+      ],
+      "charges": [],
+      "expected": {
+        "lines": [
+          {
+            "line_subtotal": "112.00",
+            "line_discount": "0.00",
+            "line_tax": "12.00",
+            "line_total": "112.00"
+          }
+        ],
+        "totals": {
+          "subtotal": "112.00",
+          "line_discount_total": "0.00",
+          "invoice_discount": "0.00",
+          "discount_total": "0.00",
+          "tax_total": "12.00",
+          "extra_charges_total": "0.00",
+          "grand_total": "112.00"
+        },
+        "tax_breakdown": [
+          {
+            "rate": "12",
+            "taxable": "100.00",
+            "tax": "12.00"
+          }
+        ]
+      }
+    }
+  ]
+}
