@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 86" width="880" height="86" role="img" aria-label="Start API">
+<title>Start API</title>
+<rect width="880" height="86" rx="10" fill="#1e1e1e" stroke="#3c3c3c"/>
+<path d="M0 10 A10 10 0 0 1 10 0 H870 A10 10 0 0 1 880 10 V36 H0 Z" fill="#252526"/>
+<rect x="0" y="0" width="96" height="36" fill="#1e1e1e"/>
+<rect x="0" y="34" width="96" height="2" fill="#007acc"/>
+<text x="20" y="23" fill="#cccccc" font-family="Segoe UI, system-ui, sans-serif" font-size="12">bash</text>
+<text x="864" y="23" text-anchor="end" fill="#858585" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Start API</text>
+<line x1="0" y1="36" x2="880" y2="36" stroke="#3c3c3c"/>
+<text x="38" y="61" text-anchor="end" fill="#858585" font-family="Consolas, 'Courier New', monospace" font-size="14">1</text>
+<text x="52" y="61" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve"><tspan fill="#569cd6">composer</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#dcdcaa">dev</tspan></text>
+</svg>
