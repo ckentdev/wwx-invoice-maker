@@ -1,0 +1,324 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light and dark values. Utilities reference these, so .dark flips the whole app. */
+:root {
+  --dw-canvas: #f2f4f5;
+  --dw-panel: #ffffff;
+  --dw-ink: #10181b;
+  --dw-mute: #5c6b70;
+  --dw-line: #dde3e5;
+  --dw-hover: #eaeef0;
+  --dw-accent: #6d3fd1;
+  --dw-accent-h: #5a32b0;
+  --dw-accent-soft: #efe9fc;
+  --dw-on-accent: #ffffff;
+  --dw-danger: #c62f2f;
+  --dw-warning: #b45309;
+  --dw-overlay: rgb(8 16 18 / 0.55);
+  --dw-rail: #0c1517;
+  --dw-rail-ink: #9db0b4;
+  --dw-rail-hover: #18262a;
+}
+
+.dark {
+  --dw-canvas: #090909;
+  --dw-panel: #111111;
+  --dw-ink: #f5f5f5;
+  --dw-mute: #a3a3a3;
+  --dw-line: #2a2a2a;
+  --dw-hover: #1c1c1c;
+  --dw-accent: #a98bfa;
+  --dw-accent-h: #c4b0fc;
+  --dw-accent-soft: #251b42;
+  --dw-on-accent: #120a26;
+  --dw-danger: #f27a7a;
+  --dw-warning: #e3b15a;
+  --dw-overlay: rgb(0 0 0 / 0.6);
+  --dw-rail: #000000;
+  --dw-rail-ink: #a3a3a3;
+  --dw-rail-hover: #1a1a1a;
+}
+
+@theme inline {
+  --color-canvas: var(--dw-canvas);
+  --color-background: var(--dw-panel);
+  --color-surface: var(--dw-panel);
+  --color-surface-hover: var(--dw-hover);
+  --color-border: var(--dw-line);
+  --color-text: var(--dw-ink);
+  --color-text-muted: var(--dw-mute);
+  --color-primary: var(--dw-accent);
+  --color-primary-hover: var(--dw-accent-h);
+  --color-primary-subtle: var(--dw-accent-soft);
+  --color-on-primary: var(--dw-on-accent);
+  --color-danger: var(--dw-danger);
+  --color-success: var(--dw-accent);
+  --color-warning: var(--dw-warning);
+  --color-overlay: var(--dw-overlay);
+  --color-rail: var(--dw-rail);
+  --color-rail-ink: var(--dw-rail-ink);
+  --color-rail-hover: var(--dw-rail-hover);
+  --color-accent-50: var(--dw-accent-soft);
+  --color-accent-100: var(--dw-accent-soft);
+  --color-accent-500: var(--dw-accent);
+  --color-accent-600: var(--dw-accent);
+  --color-accent-700: var(--dw-accent-h);
+}
+
+@theme {
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --text-headline-lg: 26px;
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-md: 15px;
+  --text-headline-md--line-height: 1.3;
+  --text-headline-md--font-weight: 600;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 1.5;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 1.5;
+  --text-label-md: 14px;
+  --text-label-md--line-height: 1.25;
+  --text-label-md--font-weight: 500;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --spacing-control: 34px;
+  --spacing-control-mobile: 40px;
+  --spacing-sidebar: 244px;
+  --spacing-rail: 56px;
+  --spacing-modal: 560px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.25);
+
+  --ease-out: ease-out;
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: ease-out;
+
+  --animate-in: fade-scale-in 200ms ease-out;
+  --animate-fade: fade-in 200ms ease-out;
+  --animate-slide-in: slide-in 200ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(16px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas text-body-md text-text;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  ::selection {
+    @apply bg-primary-subtle;
+  }
+
+  ::placeholder {
+    @apply text-text-muted;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .mono-id {
+    @apply font-mono text-xs text-text-muted tabular-nums;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dw-line) transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--dw-line);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .scrollbar-hairline::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+
+  .scrollbar-hairline::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-hairline::-webkit-scrollbar-thumb {
+    background-color: var(--dw-line);
+    border-radius: 999px;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.word-sheet {
+  color: #10181b;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.word-sheet :focus {
+  outline: none;
+}
+
+.word-sheet h1,
+.word-sheet .word-title {
+  margin: 0 0 0.75rem;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.word-sheet h2 {
+  margin: 1rem 0 0.35rem;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.word-sheet h3 {
+  margin: 0.85rem 0 0.3rem;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.word-sheet p {
+  margin: 0 0 0.65rem;
+}
+
+.word-sheet ul,
+.word-sheet ol {
+  margin: 0 0 0.65rem;
+  padding-left: 1.4rem;
+}
+
+.word-sheet blockquote {
+  margin: 0 0 0.65rem;
+  border-left: 3px solid #dde3e5;
+  padding-left: 0.75rem;
+  color: #5c6b70;
+}
+
+.word-sheet table {
+  width: 100%;
+  margin: 0 0 0.65rem;
+  border-collapse: collapse;
+}
+
+.word-sheet td,
+.word-sheet th {
+  min-width: 4rem;
+  border: 1px solid #dde3e5;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .invoice-sheet,
+  .invoice-sheet *,
+  .word-sheet,
+  .word-sheet * {
+    visibility: visible;
+  }
+
+  .invoice-sheet,
+  .word-sheet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    color: #10181b;
+  }
+}
+
+/* iOS and Android zoom the page when a focused control is under 16px. */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='hidden']),
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+  }
+}
