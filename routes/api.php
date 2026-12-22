@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AccountSettingController;
 use App\Http\Controllers\Api\V1\AppearanceController;
 use App\Http\Controllers\Api\V1\AssetFileController;
+use App\Http\Controllers\Api\V1\Auth\GoogleAuthController;
 use App\Http\Controllers\Api\V1\Auth\RegistrationController;
 use App\Http\Controllers\Api\V1\Auth\SessionController;
 use App\Http\Controllers\Api\V1\AutomationController;
@@ -30,6 +31,10 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->name('v1.')->group(function () {
     Route::post('/auth/register', [RegistrationController::class, 'store'])->middleware('throttle:register')->name('auth.register');
     Route::post('/auth/login', [SessionController::class, 'store'])->middleware('throttle:login')->name('auth.login');
+    Route::get('/auth/google', [GoogleAuthController::class, 'show'])->name('auth.google.show');
+    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->middleware('throttle:google-auth')->name('auth.google.redirect');
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:google-auth')->name('auth.google.callback');
+    Route::post('/auth/google/exchange', [GoogleAuthController::class, 'exchange'])->middleware('throttle:google-auth')->name('auth.google.exchange');
 
     // Loaded by <img> tags, which cannot send the token: access comes from the expiring signature instead.
     Route::get('/assets/{asset}/file', [AssetFileController::class, 'show'])->middleware('signed:relative')->name('assets.file');

@@ -48,6 +48,8 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
+        RateLimiter::for('google-auth', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+
         RateLimiter::for('email-send', fn (Request $request) => Limit::perMinute(20)->by((string) $request->user()?->id ?: $request->ip()));
 
         RateLimiter::for('email-test', fn (Request $request) => Limit::perMinute(5)->by((string) $request->user()?->id ?: $request->ip()));

@@ -27,6 +27,7 @@ interface AuthState {
   loading: boolean
   login: (email: string, password: string) => Promise<void>
   register: (name: string, email: string, password: string, passwordConfirmation: string) => Promise<void>
+  loginWithGoogleCode: (code: string) => Promise<void>
   logout: () => Promise<void>
   /** Reload the profile (e.g. after appearance settings change). */
   refresh: () => Promise<void>
@@ -86,6 +87,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login: async (email, password) => accept(await api.post<AuthResponse>('/auth/login', { email, password, device_name: 'web' })),
       register: async (name, email, password, passwordConfirmation) =>
         accept(await api.post<AuthResponse>('/auth/register', { name, email, password, password_confirmation: passwordConfirmation, device_name: 'web' })),
+      loginWithGoogleCode: async (code) => accept(await api.post<AuthResponse>('/auth/google/exchange', { code, device_name: 'web' })),
       logout: async () => {
         try {
           await api.post('/auth/logout')

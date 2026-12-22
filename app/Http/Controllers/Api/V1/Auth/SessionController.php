@@ -21,6 +21,12 @@ class SessionController extends Controller
     {
         $user = User::where('email', $request->string('email')->lower()->toString())->first();
 
+        if ($user && $user->password === null) {
+            throw ValidationException::withMessages([
+                'email' => 'This account signs in with Google.',
+            ]);
+        }
+
         if (! $user || ! Hash::check($request->string('password')->toString(), $user->password)) {
             throw ValidationException::withMessages([
                 'email' => __('auth.failed'),

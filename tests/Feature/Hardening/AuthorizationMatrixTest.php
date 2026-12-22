@@ -32,7 +32,7 @@ class AuthorizationMatrixTest extends TestCase
     use RefreshDatabase;
 
     /** Routes that are public by design: signing in, and short-lived signed links for files. */
-    private const PUBLIC = ['api/v1/auth/login', 'api/v1/auth/register', 'api/v1/assets/{asset}/file', 'api/v1/invoices/{invoice}/pdf/file'];
+    private const PUBLIC = ['api/v1/auth/login', 'api/v1/auth/register', 'api/v1/auth/google', 'api/v1/auth/google/redirect', 'api/v1/auth/google/callback', 'api/v1/auth/google/exchange', 'api/v1/assets/{asset}/file', 'api/v1/invoices/{invoice}/pdf/file'];
 
     public function test_every_route_needs_a_signed_in_user(): void
     {
